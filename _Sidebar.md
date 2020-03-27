@@ -1,8 +1,3 @@
-<ul>
-  <li>Server Module
-    <ul>
-      <li>Sub-page</li>
-      <li>Sub-page two</li>
-    </ul>
-  </li>
-</ul>
+  * [Home](https://github.com/DanDayne/DeviceControl/wiki)
+  * Connection Modules
+    * [Flask Server Module](https://github.com/DanDayne/DeviceControl/wiki/Flask-Server-Module)
