@@ -11,7 +11,6 @@ Content-Type: application/json
   "device_class": "<target device class>",
   "address": "<target address>",
   "additional_parameter": "<parameter>"
-
 }
 
 ###
@@ -34,7 +33,7 @@ Content-Type: application/json
 {
   "task_id": "<unique task id>",
   "task_class": "<target task class>",
-  "additional_parameter": "<parameter>",
+  "additional_parameter": "<parameter>"
 }
 
 ###
@@ -58,7 +57,7 @@ Content-Type: application/json
   "device_id": "<target device id>",
   "command_id": "<ID of the command as specified in the Device's interpreter>",
   "arguments": "[<arguments ordered as expected by the command, separated by a comma>]",
-  "source": "<a signature for the command>",
+  "source": "<a signature for the command>"
 }
 
 ###
@@ -92,3 +91,23 @@ In response, the server will provide a `JSON` with the following pattern:
 Each device will have a boolean value according to the result of its test_connection() method. Each task listed in the response should have a true value, as inactive tasks are to be autmatically deleted. The occurance of a false value indicates faulty implementation of the task and should be corrected according to the standards or reported.
 
 
+## End
+
+The option to end devices and tasks is provided to the user at `http://<ip>:5000/end` - a `POST` request with the following pattern is expected.
+
+
+```http
+POST http://<ip>:5000/command
+Content-Type: application/json
+
+{
+  "type": "<device, task or all", 
+  "target_id": "<id of the task or device>"
+}
+
+###
+```
+
+To end a device, provide a string `"device"` in the type field and a valid device ID in the `target_id` field. To end a task, provide a string `"task"` in the type field and a valid task ID in the `target_id` field. Keep in mind that ending a device without ending tasks which expect the device to exists will cause these tasks to fail or the device to not be ended properly. 
+
+To end all current devices and tasks, provide a string `"all"` in the `type` field. The `target_id` field is not necessary in this case.
