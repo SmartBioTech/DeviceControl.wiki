@@ -81,10 +81,10 @@ In response, the server will provide a `JSON` with the following pattern:
 ```json
 {
   "devices": {
-    "<device id>": true/false
+    "<device id>": true
   },
   "tasks": {
-    "<task id>": true/false, 
+    "<task id>": true
   }
 }
 ```
