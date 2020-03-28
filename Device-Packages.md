@@ -14,7 +14,7 @@ The `__init__.py` in your packages can be left empty. However, there is an `__in
 
 ## New Device Implementation Guide
 
-Your class should extend the `Connector` class. The `super` call must provide the Connector class with a dictionary. 
+Your class should extend the `Connector` class. The `super` call must provide the `Connector` class with a dictionary. 
 
 ```Python
 from core.device.abstract import Connector
