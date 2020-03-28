@@ -63,3 +63,32 @@ Content-Type: application/json
 
 ###
 ```
+
+The request must include the target device's `device_id` and valid `command_id` as specified in the device's interpreter. The `arguments` field is optional in general but must be provided if the given command requires it. Otherwise, even though the command may be accepted, it will not be executed. The `source` field is optional as well and if not provided, a default `external` signature will be saved.
+
+## Ping
+
+In order to check which devices are connected and which tasks are currently running, one may send a `GET` request to `http://<ip>:5000/ping`
+
+```http
+GET http://localhost:5000/ping
+
+###
+```
+
+In response, the server will provide a `JSON` with the following pattern:
+
+```json
+{
+  "devices": {
+    "<device id>": true/false
+  },
+  "tasks": {
+    "<task id>": true/false, 
+  }
+}
+```
+
+Each device will have a boolean value according to the result of its test_connection() method. Each task listed in the response should have a true value, as inactive tasks are to be autmatically deleted. The occurance of a false value indicates faulty implementation of the task and should be corrected according to the standards or reported.
+
+
