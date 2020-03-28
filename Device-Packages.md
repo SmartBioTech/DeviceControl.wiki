@@ -41,7 +41,7 @@ from core.device.abstract import Connector
 class YourClass(Connector):
     def __init__(self, config: dict):
         super(YourClass, self).__init__(config)
-        self.interpreter = {"cmd_id_1": self.my_command}
+        self.interpreter = {"cmd_id_1": self.my_method}
 
     def my_method():
         # do stuff
