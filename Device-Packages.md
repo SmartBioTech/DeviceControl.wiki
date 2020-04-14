@@ -10,7 +10,7 @@ All of these implementations are to be placed within the `custom/devices`. A `Py
 |   |   |   |-- __init__.py
 ```
 
-The `__init__.py` in your packages can be left empty. However, there is an `__init__.py` file located in the `custom/devices` folder (full path: `DeviceControl/custom/devices/__init__.py`). In this file, a dictionary named `classes` can be found. You must register all your newly implemented device classes in this dictionary under a unique key by which DeviceControl will know to reference your class. **Be sure to leave a reference to the class, not and instance of it!** In order to use your class in an experiment, simply provide this key in the `device_class` field when initiating the device. 
+The `__init__.py` in your packages can be left empty. However, there is an `__init__.py` file located in the `custom/devices` folder (full path: `DeviceControl/custom/devices/__init__.py`). In this file, a dictionary named `classes` can be found. You must register all your newly implemented device classes in this dictionary under a unique key by which DeviceControl will know to reference your class. **Be sure to leave a reference to the class, not an instance of it!** In order to use your class in an experiment, simply provide this key in the `device_class` field when initiating the device. 
 
 ## New Device Implementation Guide
 
