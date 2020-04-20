@@ -97,7 +97,7 @@ The option to end devices and tasks is provided to the user at `http://<ip>:5000
 
 
 ```http
-POST http://<ip>:5000/command
+POST http://localhost:5000/end
 Content-Type: application/json
 
 {
