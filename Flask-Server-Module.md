@@ -124,7 +124,7 @@ The request returns a `JSON` response, which corresponds to the following syntax
   }
 ]
 ```
-The `true` and `null` values in the request represent success of the request and the cause of failure (if such event occurs) respectively. 
+The `true` and `null` values at the beginning of the response represent success of the request and the cause of failure (if such event occurs) respectively. 
 
 ## End
 
