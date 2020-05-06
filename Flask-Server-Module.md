@@ -90,6 +90,41 @@ In response, the server will provide a `JSON` with the following pattern:
 
 Each device will have a boolean value according to the result of its test_connection() method. Each task listed in the response should have a true value, as inactive tasks are to be autmatically deleted. The occurance of a false value indicates faulty implementation of the task and should be corrected according to the standards or reported.
 
+## Get Data
+
+To retrieve data concerning executed commands on a specific device, a `GET` request to `http://<ip>:5000/data?device_id=<id>` is to be made. It is vital that the `device_id` is provided in the request. 
+
+All executed commands on the `DeviceControl` instance are identified by a unique `log_id`. To retrieve data only "higher", or more recent, than a specific command with a known `log_id`, this argument may be passed in the URL as well (e.g. `http://<ip>:5000/data?device_id=<id>&log_id=<id>`). 
+
+The request returns a `JSON` response, which corresponds to the following syntax:
+
+```json
+[
+  true, 
+  null,
+  {
+    "<log_id_1>": [
+      <time_issued>,
+      <device_id>,
+      <command_id>,
+      <command_args>,
+      <response>,
+      <time_executed>,
+      <source>
+    ], 
+    "<log_id_2>": [
+      <time_issued>,
+      <device_id>,
+      <command_id>,
+      <command_args>,
+      <response>,
+      <time_executed>,
+      <source>
+    ]
+  }
+]
+```
+The `true` and `null` values in the request represent success of the request and the cause of failure (if such event occurs) respectively. 
 
 ## End
 
