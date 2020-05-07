@@ -94,7 +94,16 @@ Each device will have a boolean value according to the result of its test_connec
 
 To retrieve data concerning executed commands on a specific device, a `GET` request to `http://<ip>:5000/data?device_id=<id>` is to be made. It is vital that the `device_id` is provided in the request. 
 
-All executed commands on the `DeviceControl` instance are identified by a unique `log_id`. To retrieve data only "higher", or more recent, than a specific command, you can pass either the command's `log_id ` or `time_issued` in the URL, e.g. `http://<ip>:5000/data?device_id=<id>&log_id=<id>` or `http://<ip>:5000/data?device_id=<id>&time_issued=<YYMMDDHHMMSS>`. Keep in mind that only one of these options may be used at a time and ensure that the correct format is used when using the `time_issued `argument (`YYMMDDHHMMSS`). 
+All executed commands on the `DeviceControl` instance are identified by a unique `log_id`. To retrieve data only "higher", or more recent, than a specific command, you can pass either the command's `log_id ` or `time_issued` in the URL, 
+e.g. 
+
+`http://<ip>:5000/data?device_id=<id>&log_id=<id>` 
+
+or
+
+`http://<ip>:5000/data?device_id=<id>&time_issued=<YYMMDDHHMMSS>` 
+
+Keep in mind that only one of these options may be used at a time and ensure that the correct format is used when using the `time_issued `argument (`YYMMDDHHMMSS`). 
 
 The request returns a `JSON` response, which corresponds to the following syntax:
 
