@@ -138,10 +138,12 @@ The option to end devices and tasks is provided to the user at `http://<ip>:<por
   "type": "<device, task or all>", 
   "target_id": "<id of the task or device>"
 }
-
-###
 ```
 
-To end a device, provide a string `"device"` in the type field and a valid device ID in the `target_id` field. To end a task, provide a string `"task"` in the type field and a valid task ID in the `target_id` field. Keep in mind that ending a device without ending tasks which expect the device to exists will cause these tasks to fail or the device to not be terminated properly. 
+To end a device, provide a string `"device"` in the type field and a valid device ID in the `target_id` field. To end a task, provide a string `"task"` in the type field and a valid task ID in the `target_id` field. Keep in mind that ending a device without ending tasks which expect the device to exists will cause these tasks to fail or the device to not be terminated properly.
+
+> TBA: this should be checked and such device cannot be terminated / all related tasks must be also terminated
 
 To end all current devices and tasks, provide a string `"all"` in the `type` field. The `target_id` field is not necessary in this case.
+
+> TBA: not true, need to be fixed
