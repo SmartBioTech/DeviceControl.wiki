@@ -1,98 +1,90 @@
-## Device Initiation
+## Start the server
 
-To initiate new device, a `POST` request to `http://<ip>:5000/device` with valid `JSON` data must be made.
+To start the `DeviceControl` server, execute main script:
 
-```http
-POST http://<ip>:5000/device
-Content-Type: application/json
+```
+python3 __main__.py
+```
 
+> TBD: add support for custom <ip> and <port> 
+
+## Device initiation
+
+To initiate new device, send a `POST` request to `http://<ip>:<port>/device` with valid `JSON` data of the following structure:
+
+```python
 {
   "device_id": "<unique device id>",
-  "device_class": "<target device class>",
-  "address": "<target address>",
+  "device_class": "<device class>",
+  "device_type": "<device type>",
+  "address": "<device address>",
   "additional_parameter": "<parameter>"
 }
-
-###
 ```
-All requests must provide a unique `device_id`, a valid `device_class` and an `address` on which DeviceControl can find the device. 
 
-Furthermore, certain Device Classes may require multiple additional parameters to be passed in the POST request in order for the Device to initiate and function properly. Always check the documentation for the targeted Device Class in order to prevent errors. 
+All requests must provide a unique `device_id`, a valid `device_class` and `device_type`, and an `address` on which `DeviceControl` can find the device.
+
+Furthermore, certain devices may require multiple additional parameters to be passed in the POST request in order for the device to initiate and function properly. Always check the documentation for the targeted device in order to prevent errors. 
 
 If the device was successfully initiated, a response code of 200 will be received.
-If you received 400 as a response code, there was a problem with your request. You can check `device_control.log` located in the root of the repository in order to check for further hints about the error.
+If you received 400 as a response code, there was a problem with your request. Check body of the response to identify the particular issue.
 
-## Task Initiation
+> You can check `device_control.log` located in the root of the repository in order to check for further hints about the error.
 
-To initiate a certain task, a `POST` request to `http://<ip>:5000/task` with valid `JSON` data must be made.
+## Task initiation
 
-```http
-POST http://<ip>:5000/task
-Content-Type: application/json
+To initiate a certain task, send a `POST` request to `http://<ip>:<port>/task` with valid `JSON` data of the following structure:
 
+```python
 {
   "task_id": "<unique task id>",
-  "task_class": "<target task class>",
+  "task_class": "<task class>",
+  "task_type": "<task type>",
   "additional_parameter": "<parameter>"
 }
-
-###
 ```
-All requests must provide a unique `task_id` and a valid `task_class`. 
 
-Furthermore, certain Task Classes may require multiple additional parameters to be passed in the POST request in order for the Task to initiate and function properly. In some cases, even encapsulation of other tasks is possible.  Always check the documentation for the targeted Task Class in order to prevent errors. 
+All requests must provide a unique `task_id` and a valid `task_class` and `task_type`.
 
-Response code will be 200 on success, 400 otherwise. Check device_control.log in the root of repository for details. 
+Furthermore, certain task may require multiple additional parameters to be passed in the POST request in order for the task to initiate and function properly. In some cases, even encapsulation of other tasks is possible. Always check the documentation for the targeted task in order to prevent errors. 
 
+Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
 
-## Individual Command
+## Command
 
-Sometimes, a user might wish to invoke a certain command manually. In order to do that, a `POST` request to `http://<ip>:5000/command` with valid `JSON` data must be made.
+In order to execute a particular command manually, send a `POST` request to `http://<ip>:<port>/command` with valid `JSON` data of the following structure:
 
-```http
-POST http://<ip>:5000/command
-Content-Type: application/json
-
+```python
 {
   "device_id": "<target device id>",
   "command_id": "<ID of the command as specified in the Device's interpreter>",
   "arguments": "[<arguments ordered as expected by the command, separated by a comma>]",
   "source": "<a signature for the command>"
 }
-
-###
 ```
 
 The request must include the target device's `device_id` and valid `command_id` as specified in the device's interpreter. The `arguments` field is optional in general but must be provided if the given command requires it. Otherwise, even though the command may be accepted, it will not be executed. The `source` field is optional as well and if not provided, a default `external` signature will be saved.
 
 ## Ping
 
-In order to check which devices are connected and which tasks are currently running, one may send a `GET` request to `http://<ip>:5000/ping`
-
-```http
-GET http://localhost:5000/ping
-
-###
-```
-
-In response, the server will provide a `JSON` with the following pattern:
+In order to check which devices are connected and which tasks are currently running, one may send a `GET` request to `http://<ip>:<port>/ping`. In the response, the server will provide a `JSON` with the the following pattern:
 
 ```json
 {
   "devices": {
-    "<device id>": true
+    "<device id>": bool
   },
   "tasks": {
-    "<task id>": true
+    "<task id>": bool
   }
 }
 ```
 
-Each device will have a boolean value according to the result of its test_connection() method. Each task listed in the response should have a true value, as inactive tasks are to be autmatically deleted. The occurance of a false value indicates faulty implementation of the task and should be corrected according to the standards or reported.
+Each device will have a Boolean value according to the result of its test_connection() method. Each task listed in the response should have a `true` value, as inactive tasks are to be automatically deleted. The occurrence of a `false` value indicates faulty implementation of the task and should be corrected according to the standards or reported.
 
-## Get Data
+## Get data
 
-To retrieve data concerning executed commands on a specific device, a `GET` request to `http://<ip>:5000/data?device_id=<id>` is to be made. It is vital that the `device_id` is provided in the request. 
+To retrieve data measured for a specific device, a `GET` request to `http://<ip>:<port>/data?device_id=<id>` is to be made. It is vital that the `device_id` is provided in the request. 
 
 All executed commands on the `DeviceControl` instance are identified by a unique `log_id`. To retrieve data only "higher", or more recent, than a specific command, you can pass either the command's `log_id ` or `time` (which corresponds to the command's `time_issued ` field) in the URL, 
 e.g. 
