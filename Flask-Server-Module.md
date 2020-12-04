@@ -84,66 +84,64 @@ Each device will have a Boolean value according to the result of its test_connec
 
 ## Get data
 
-To retrieve data measured for a specific device, a `GET` request to `http://<ip>:<port>/data?device_id=<id>` is to be made. It is vital that the `device_id` is provided in the request. 
+To retrieve data measured for a specific device, send a `GET` request to `http://<ip>:<port>/data?device_id=<id>&type=<type>`. It is necessary to provide `device_id` in the request as the data are always device-related. Another argument is `type`, which is either `values` or `events`, determining what kind of data will be retrieved from the server.
 
-All executed commands on the `DeviceControl` instance are identified by a unique `log_id`. To retrieve data only "higher", or more recent, than a specific command, you can pass either the command's `log_id ` or `time` (which corresponds to the command's `time_issued ` field) in the URL, 
-e.g. 
+Both values and events are identified by an `id`. To retrieve only more recent data than a specific ID, you can pass the last known ID in the URL: 
 
-`http://<ip>:5000/data?device_id=<id>&log_id=<id>` 
+`http://<ip>:5000/data?device_id=<id>&type=<type>&log_id=<id>` 
 
-or
+or alternatively provide last known time-stamp of received data:
 
-`http://<ip>:5000/data?device_id=<id>&time=<YYMMDDHHMMSS>` 
+`http://<ip>:5000/data?device_id=<id>&type=<type>&time=<YYMMDDHHMMSSfff>` 
 
-Keep in mind that only one of these options may be used at a time and ensure that the correct format is used when using the `time`argument (`YYMMDDHHMMSS`). 
+Keep in mind that only one of these options may be used (cannot be combined) and ensure that the correct format is used when using the `time`argument (`YYMMDDHHMMSSfff`). 
 
-The request returns a `JSON` response, which corresponds to the following syntax:
+In the case of values, the request returns a `JSON` response with the following structure:
 
-```json
-[
-  true, 
-  null,
-  {
-    "<log_id_1>": [
-      <time_issued>,
-      <device_id>,
-      <command_id>,
-      <command_args>,
-      <response>,
-      <time_executed>,
-      <source>
-    ], 
-    "<log_id_2>": [
-      <time_issued>,
-      <device_id>,
-      <command_id>,
-      <command_args>,
-      <response>,
-      <time_executed>,
-      <source>
-    ]
-  }
-]
+```python
+{
+  "<log_id>": {
+    "channel': int, 
+    "dev_id": str, 
+    "note": bool, 
+    "time": datetime, 
+    "value": float, 
+    "var_id": str
+  }, 
+  ...
+}
 ```
-The `true` and `null` values at the beginning of the response represent success of the request and the cause of failure (if such event occurs) respectively. 
+
+and in the case of events it has the following structure:
+
+```python
+{
+  "<log_id>": {
+    "command': int, 
+    "args": list, 
+    "dev_id": str, 
+    "event_type": int, 
+    "response": dict,
+    "time": datetime
+  }, 
+  ...
+}
+```
 
 ## End
 
-The option to end devices and tasks is provided to the user at `http://<ip>:5000/end` - a `POST` request with the following pattern is expected.
+The option to end devices and tasks is provided to the user at `http://<ip>:<port>/end` - a `POST` request with data of the following structure is expected:
 
 
-```http
-POST http://localhost:5000/end
-Content-Type: application/json
-
+```python
 {
-  "type": "<device, task or all", 
+  "type": "<device, task or all>", 
   "target_id": "<id of the task or device>"
 }
 
 ###
 ```
 
-To end a device, provide a string `"device"` in the type field and a valid device ID in the `target_id` field. To end a task, provide a string `"task"` in the type field and a valid task ID in the `target_id` field. Keep in mind that ending a device without ending tasks which expect the device to exists will cause these tasks to fail or the device to not be ended properly. 
+To end a device, provide a string `"device"` in the type field and a valid device ID in the `target_id` field. To end a task, provide a string `"task"` in the type field and a valid task ID in the `target_id` field. Keep in mind that ending a device without ending tasks which expect the device to exists will cause these tasks to fail or the device to not be terminated properly. 
 
 To end all current devices and tasks, provide a string `"all"` in the `type` field. The `target_id` field is not necessary in this case.
