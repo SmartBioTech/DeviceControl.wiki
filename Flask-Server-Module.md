@@ -6,7 +6,7 @@ To start the `DeviceControl` server, execute main script:
 python3 __main__.py
 ```
 
-> TBD: add support for custom <ip> and <port> 
+> TBD: add support for custom `<ip>` and `<port>`
 
 ## Device initiation
 
