@@ -3,6 +3,8 @@
     * [Flask Server](https://github.com/DanDayne/DeviceControl/wiki/Flask-Server-Module)
   * [Further Development](https://github.com/DanDayne/DeviceControl/wiki/Further-Development)
     * [Device Packages](https://github.com/DanDayne/DeviceControl/wiki/Device-Packages)
+    * [Supported Devices](https://github.com/DanDayne/DeviceControl/wiki/Supported-devices)
+    * [Supported Tasks](https://github.com/DanDayne/DeviceControl/wiki/Supported-tasks)
 
 
 
