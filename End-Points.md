@@ -44,7 +44,7 @@ In order to execute a particular command, send a `POST` request to `http://<ip>:
   "device_id":  "<target device id>",                                                     # e.g. "PBR-01"
   "command_id": "<ID of the command as specified in the Device's interpreter>",           # e.g. "3"
   "arguments":  "[<arguments ordered as expected by the command, separated by a comma>]", # e.g. "[30]"
-  "source": "<the signature of the command>"
+  "source":     "<the signature of the command>"                                          # e.g. "manual"
 }
 ```
 
@@ -98,28 +98,28 @@ and in the case of events it has the following structure:
 }
 ```
 
+Additionally, use endpoint `http://<ip>:<port>/data?device_id=<id>&type=<type>` to obtain latest `log-ID` for the data `type`.
+
 ## End
 
-The option to end devices and tasks is provided to the user at `http://<ip>:<port>/end` - a `POST` request with data of the following structure is expected:
+The option to terminate devices and tasks is provided to the user at `http://<ip>:<port>/end` - a `POST` request with data of the following structure is expected:
 
 ```python
 {
-  "type": "<device, task or all>", 
-  "target_id": "<id of the task or device>"
+  "type": "<device, task or all>",           # e.g. "task"
+  "target_id": "<id of the task or device>"  # e.g. "PSI-PBR-01-task-measure-all-01"
 }
 ```
 
-To end a device, provide a string `"device"` in the type field and a valid device ID in the `target_id` field. To end a task, provide a string `"task"` in the type field and a valid task ID in the `target_id` field. Keep in mind that ending a device without ending tasks which expect the device to exists will cause these tasks to fail or the device to not be terminated properly.
+To end a device, provide a string `device` in the type field and a valid device ID in the `target_id` field. To end a task, provide a string `task` in the type field and a valid task ID in the `target_id` field. Keep in mind that ending a device without ending tasks which expect this device to exist will cause these tasks to fail or the device to not be terminated properly.
 
 > TBD: this should be checked and such device cannot be terminated / all related tasks must be also terminated
 
-To end all current devices and tasks, provide a string `"all"` in the `type` field. The `target_id` field is not necessary in this case.
-
-> TBD: not true, need to be fixed
+To end all current devices and tasks, provide a string `all` in the `type` field. The `target_id` field is not necessary in this case.
 
 ## Ping
 
-In order to check which devices are connected and which tasks are currently running, one may send a `GET` request to `http://<ip>:<port>/ping`. In the response, the server will provide a `JSON` with the the following pattern:
+In order to check which devices are connected and which tasks are currently running, send a `GET` request to `http://<ip>:<port>/ping`. In the response, the server will provide a `JSON` with the the following pattern:
 
 ```json
 {
@@ -132,5 +132,4 @@ In order to check which devices are connected and which tasks are currently runn
 }
 ```
 
-Each device will have a Boolean value according to the result of its test_connection() method. Each task listed in the response should have a `true` value, as inactive tasks are to be automatically deleted. The occurrence of a `false` value indicates faulty implementation of the task and should be corrected according to the standards or reported.
-
+Each device will have a boolean value according to the result of its `test_connection` method. Each task listed in the response should have a `true` value, as inactive tasks are to be automatically deleted. The occurrence of a `false` value indicates faulty implementation of the task and should be fixed according to the [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Library-Extension) or reported.
