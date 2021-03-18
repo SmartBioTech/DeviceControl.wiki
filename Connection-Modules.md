@@ -1,1 +1,0 @@
-Connection modules assure connection between BioArInEO. Usage of only one Connection module is possible per application. The current default is [Flask Server Module](https://github.com/DanDayne/DeviceControl/wiki/Flask-Server), but others are soon to be implemented as well.
