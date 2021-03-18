@@ -1,0 +1,1 @@
+The Library contains implemented [devices](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-devices) and [tasks](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-tasks). 
