@@ -5,10 +5,10 @@ Each class contains description of additional parameters for its devices and com
 | PSI | PBR |
 |  | GAS |
 |  | GMS |
-| test | PBR |
-|  | GAS |
-|  | GMS |
 | Phenometrics | PBR |
 | SEDtronic | U1WTVSL |
 |  | 1WTHIB2 |
 | MettlerToledo | SICS |
+| test | PBR |
+|  | GAS |
+|  | GMS |
