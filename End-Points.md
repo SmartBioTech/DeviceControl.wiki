@@ -4,19 +4,18 @@ To initiate new device, send a `POST` request to `http://<ip>:<port>/device` wit
 
 ```python
 {
-  "device_id": "<unique device id>",
-  "device_class": "<device class>",
-  "device_type": "<device type>",
-  "address": "<device address>"
+  "device_id":    "<unique device id>",  # e.g. "PBR-01"
+  "device_class": "<device class>",      # e.g. "PSI"
+  "device_type":  "<device type>",       # e.g. "PBR"
+  "address":      "<device address>"     # e.g. "/dev/usb/port0"
 }
 ```
 
-All requests must provide a unique `device_id`; a valid `device_class` and `device_type` - check [complete list](https://github.com/SmartBioTech/DeviceControl/blob/master/app/workspace/devices/__init__.py) of supported devices or their [documentation](https://github.com/DanDayne/DeviceControl/wiki/Supported-devices); and an `address` on which `DeviceControl` can find the device (usually identification of a port).
+All requests must provide a unique `device_id`; a valid `device_class` and `device_type` - check [complete list](https://github.com/SmartBioTech/DeviceControl/blob/master/app/workspace/devices/__init__.py) of supported devices or their [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-devices); and an `address` on which `DeviceControl` can find the device (usually identification of a port).
 
-Furthermore, certain devices may require multiple additional parameters to be passed in the POST request in order for the device to initiate and function properly. Always check the [documentation](https://github.com/DanDayne/DeviceControl/wiki/Supported-devices) for the targeted device in order to prevent errors.
+Furthermore, certain devices may require multiple additional parameters to be passed in the POST request in order for the device to initiate and function properly. Always check the [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-devices) for the targeted device in order to prevent errors.
 
-If the device was successfully initiated, a response code of 200 will be received.
-If you received 400 as a response code, there was a problem with your request. Check body of the response to identify the particular issue.
+> Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
 
 ## Task initiation
 
@@ -26,16 +25,15 @@ To initiate a certain task, send a `POST` request to `http://<ip>:<port>/task` w
 {
   "task_id": "<unique task id>",
   "task_class": "<task class>",
-  "task_type": "<task type>",
-  "additional_parameter": "<parameter>"
+  "task_type": "<task type>"
 }
 ```
 
-All requests must provide a unique `task_id` and a valid `task_class` and `task_type`.
+All requests must provide a unique `task_id` and a valid `task_class` and `task_type` - check [complete list](https://github.com/SmartBioTech/DeviceControl/blob/master/app/workspace/tasks/__init__.py) of supported tasks or their [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-tasks).
 
-Furthermore, certain task may require multiple additional parameters to be passed in the POST request in order for the task to initiate and function properly. In some cases, even encapsulation of other tasks is possible. Always check the documentation for the targeted task in order to prevent errors. 
+Furthermore, certain task may require multiple additional parameters to be passed in the POST request in order for the task to initiate and function properly. In some cases, even encapsulation of other tasks is possible. Always check the  [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-tasks) for the targeted task in order to prevent errors. 
 
-Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
+> Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
 
 ## Command
 
