@@ -6,10 +6,10 @@ Each class contains list of available task types. The table contains extra initi
 |  | measure_all_desync | `'device_id': str` - ID of target device,<br>`'frequency_to_commands': {int: commands}` - commands executed in given time period |
 |  | periodic_regime | `'device_id': str` - ID of target device,<br>`'intervals': [int]` - list of time periods,<br>`'commands': [commands]` - list of commands to be executed for each period |
 | PSI | PBR_measure_all | `'device_id': str` - ID of target device,<br>`'sleep_period': float` - measurement period,<br>`'max_outliers': int` - maximum number of outliers on row,<br>`'pump_id': int` - control pump ID,<br>`'lower_tol': int` - lower outlier tolerance,<br>`'upper_tol': int` - upper  outlier tolerance,<br>`'od_attribute': int` - OD channel to be used |
-|  | GAS_measure_all |  |  |
-|  | GMS_measure_all |  |  |
-| MettlerToledo | Balance_measure_weight |  |  |
-| SEDtronic | U1W_TVSL_measure_all |  |  |
-|  | TH_IB2_measure_all |  |  |
+|  | GAS_measure_all | `'device_id': str` - ID of target device,<br>`'sleep_period': float` - measurement period |
+|  | GMS_measure_all | `'device_id': str` - ID of target device,<br>`'sleep_period': float` - measurement period |
+| MettlerToledo | Balance_measure_weight | `'device_id': str` - ID of target device,<br>`'sleep_period': float` - measurement period |
+| SEDtronic | U1W_TVSL_measure_all | `'device_id': str` - ID of target device,<br>`'sleep_period': float` - measurement period |
+|  | TH_IB2_measure_all | `'device_id': str` - ID of target device,<br>`'sleep_period': float` - measurement period |
 
 We refer to [integration test](https://github.com/SmartBioTech/DeviceControl/blob/master/tests/test_integration.py) for examples of tasks on `test` device.
