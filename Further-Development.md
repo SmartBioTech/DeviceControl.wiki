@@ -1,1 +1,0 @@
-DeviceControl encourages development of additional Device and Task packages to suit individual needs. These additions can be added to DeviceControl by issuing a Pull Request. In order for them to be accepted, they must comply with the set standards.
