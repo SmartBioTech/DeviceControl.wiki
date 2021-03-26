@@ -15,8 +15,6 @@ All requests must provide a unique `device_id`; a valid `device_class` and `devi
 
 Furthermore, certain devices may require multiple additional parameters to be passed in the POST request in order for the device to initiate and function properly. Always check the [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-devices) for the targeted device in order to prevent errors.
 
-> Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
-
 ## Task initiation
 
 To initiate a certain task, send a `POST` request to `http://<ip>:<port>/task` with valid `JSON` data of the following structure:
@@ -33,8 +31,6 @@ All requests must provide a unique `task_id` and a valid `task_class` and `task_
 
 Furthermore, certain task may require multiple additional parameters to be passed in the POST request in order for the task to initiate and function properly. In some cases, even encapsulation of other tasks is possible. Always check the  [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-tasks) for the targeted task in order to prevent errors. 
 
-> Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
-
 ## Command
 
 In order to execute a particular command, send a `POST` request to `http://<ip>:<port>/command` with valid `JSON` data of the following structure:
@@ -50,8 +46,6 @@ In order to execute a particular command, send a `POST` request to `http://<ip>:
 ```
 
 The request must include the target device's `device_id` and valid `command_id` as specified in the device's interpreter (available in the [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-devices) of individual devices). The `arguments` field is optional in general but must be provided if the given command requires it. Otherwise, even though the command may be accepted, it will not be executed. The `source` field is optional as well and if not provided, a default `external` signature will be saved. The optional  field `await` allows to wait for the command to be executed and result is obtained in the response; otherwise, result is stored in the events (`False` by default). Please note the command execution is not stored in events if `await` is `True`.
-
-> Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
 
 ## Get data
 
