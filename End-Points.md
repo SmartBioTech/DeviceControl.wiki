@@ -49,7 +49,7 @@ In order to execute a particular command, send a `POST` request to `http://<ip>:
 }
 ```
 
-The request must include the target device's `device_id` and valid `command_id` as specified in the device's interpreter (available in the [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-devices) of individual devices). The `arguments` field is optional in general but must be provided if the given command requires it. Otherwise, even though the command may be accepted, it will not be executed. The `source` field is optional as well and if not provided, a default `external` signature will be saved. The optional  field `await` allows to wait for the command to be executed and result is obtained in the response; otherwise, result is stored in the events (`False` by default).
+The request must include the target device's `device_id` and valid `command_id` as specified in the device's interpreter (available in the [documentation](https://github.com/SmartBioTech/DeviceControl/wiki/Supported-devices) of individual devices). The `arguments` field is optional in general but must be provided if the given command requires it. Otherwise, even though the command may be accepted, it will not be executed. The `source` field is optional as well and if not provided, a default `external` signature will be saved. The optional  field `await` allows to wait for the command to be executed and result is obtained in the response; otherwise, result is stored in the events (`False` by default). Please note the command execution is not stored in events if `await` is `True`.
 
 > Response code will be 200 on success, 400 otherwise (check body of the response to identify a particular issue).
 
