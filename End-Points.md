@@ -57,9 +57,9 @@ Both values and events are identified by an `log-ID`. To retrieve only more rece
 
 or alternatively provide last known `time-stamp` of received data:
 
-`http://<ip>:<port>/data?device_id=<id>&type=<type>&time=<YYMMDDHHMMSSfff>` 
+`http://<ip>:<port>/data?device_id=<id>&type=<type>&time=<YYYYmmddHHMMSSfff>` 
 
-Keep in mind that `time-stamp` and `log-ID` are mutually exclusive (cannot be combined) and make sure to use correct format `YYMMDDHHMMSSfff` for the `time-stamp`. 
+Keep in mind that `time-stamp` and `log-ID` are mutually exclusive (cannot be combined) and make sure to use correct format `YYYYmmddHHMMSSfff` for the `time-stamp`. 
 
 In the case of values, the request returns a `JSON` response with the following structure:
 
